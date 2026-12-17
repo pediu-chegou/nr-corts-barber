@@ -282,6 +282,13 @@
     color:var(--txt);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
   }
   .bk-time[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
+  .bk-time small{display:block;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+  .bk-time:disabled{
+    opacity:.55;cursor:not-allowed;color:var(--dim);
+    background:repeating-linear-gradient(135deg,var(--bg2) 0 8px,rgba(255,30,77,.12) 8px 16px);
+    border-color:rgba(255,30,77,.45);text-decoration:line-through;
+  }
+  .bk-time:disabled small{color:#ff8fab;text-decoration:none}
   .bk-empty{color:var(--mut);font-size:14.5px;line-height:1.55;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:16px}
   .bk-field{margin-bottom:14px}
   .bk-field label{display:block;font-size:13.5px;font-weight:800;margin-bottom:7px}
@@ -395,6 +402,12 @@
   }
   .pn-field input:focus{outline:none;border-color:var(--cyan)}
   .pn-field input:disabled{opacity:.45}
+  .pn-field select{
+    width:100%;min-height:52px;border-radius:13px;border:1.5px solid var(--line2);
+    background:var(--card);color:var(--txt);font:inherit;font-size:15.5px;font-weight:700;padding:0 14px;
+  }
+  .pn-field select:focus{outline:none;border-color:var(--cyan)}
+  .pn-time-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .pn-toggle{
     width:100%;min-height:62px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;
     font-size:17px;font-weight:800;color:#fff;padding:10px 16px;line-height:1.25;
@@ -873,7 +886,7 @@
   <footer>
     <b>NR Cort's Barber</b> · Av. Presidente Castelo Branco, 3061 — Mauá/SP<br>
     Agende pelo aplicativo e confirme pelo WhatsApp. Preços e horários podem mudar — confirme ao agendar.<br>
-    <button type="button" class="pn-open" id="pn-open">Área do barbeiro</button>
+    <button type="button" class="pn-open" id="pn-open">Painel do Natã</button>
   </footer>
 </main>
 
@@ -881,11 +894,11 @@
 <div class="pn-overlay" id="pn-overlay" hidden>
   <div class="pn-card" role="dialog" aria-modal="true" aria-labelledby="pn-title">
     <div class="pn-head">
-      <h3 id="pn-title">Área do barbeiro</h3>
+      <h3 id="pn-title">Painel do Natã</h3>
       <button type="button" class="pn-close" id="pn-close" aria-label="Fechar painel">✕</button>
     </div>
     <div id="pn-pin-view">
-      <p class="pn-sub" style="text-align:center">Digite o PIN para editar preços, durações e o funcionamento.</p>
+      <p class="pn-sub" style="text-align:center">Digite o PIN para bloquear horários, editar preços e o funcionamento.</p>
       <div class="pn-pin">
         <label class="sr-only" for="pn-pin">PIN de acesso</label>
         <input id="pn-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" />
@@ -894,7 +907,7 @@
       </div>
     </div>
     <div id="pn-edit-view" hidden>
-      <p class="pn-sub">Altere preços, durações e o funcionamento da barbearia. As alterações valem neste aparelho; para publicar para todos os clientes, é só pedir a atualização do aplicativo.</p>
+      <p class="pn-sub">Bloqueie horários, feche um dia e altere preços e durações. As alterações valem neste aparelho; para publicar para todos os clientes, é só pedir a atualização do aplicativo.</p>
 
       <div class="pn-sec" aria-labelledby="pn-func-t">
         <h4 id="pn-func-t">Funcionamento</h4>
@@ -926,6 +939,36 @@
         <p class="pn-close-msg" id="pn-close-msg" role="status"></p>
       </div>
 
+      <div class="pn-sec" aria-labelledby="pn-block-t">
+        <h4 id="pn-block-t">Bloquear horários</h4>
+        <p class="pn-status">Bloqueie uma faixa do dia — por exemplo, <b>15h às 17h</b> por já estar agendado, compromisso ou almoço. No agendamento, esses horários aparecem como <b>ocupados</b> e o cliente não consegue escolher.</p>
+        <div class="pn-field">
+          <label for="pn-block-date">Data do bloqueio</label>
+          <input id="pn-block-date" type="date" />
+        </div>
+        <div class="pn-time-grid">
+          <div class="pn-field">
+            <label for="pn-block-start">Início</label>
+            <select id="pn-block-start"></select>
+          </div>
+          <div class="pn-field">
+            <label for="pn-block-end">Fim</label>
+            <select id="pn-block-end"></select>
+          </div>
+        </div>
+        <div class="pn-field">
+          <label for="pn-block-reason">Motivo (opcional)</label>
+          <input id="pn-block-reason" type="text" maxlength="60" placeholder="Ex.: já agendado, compromisso, almoço…" autocomplete="off" />
+        </div>
+        <button type="button" class="pn-toggle" id="pn-add-block">Bloquear este horário</button>
+
+        <p class="pn-closed-title">Horários bloqueados</p>
+        <ul class="pn-closed-list" id="pn-block-list"></ul>
+        <p class="pn-empty" id="pn-block-empty">Nenhum horário bloqueado. Todos os horários de funcionamento estão livres para agendar.</p>
+        <p class="pn-close-msg" id="pn-block-msg" role="status"></p>
+      </div>
+
+      <p class="pn-closed-title" style="margin-top:0">Preços e durações</p>
       <div id="pn-list"></div>
       <div class="pn-actions">
         <button type="button" class="btn btn-grad" id="pn-save">Salvar alterações</button>
@@ -1195,6 +1238,53 @@
   function isManuallyClosed(dt){ return !!(dt && closures[dateKey(dt)]); }
   loadClosures();
 
+  /* ---------- bloqueios de horários (faixas ocupadas) ---------- */
+  var BLOCK_KEY = "nr-corts-bloqueios-v1";
+  var blocks = [];
+  function loadBlocks(){
+    blocks = [];
+    try{
+      var raw = JSON.parse(localStorage.getItem(BLOCK_KEY) || "null");
+      if(Array.isArray(raw)){
+        raw.forEach(function(b){
+          if(b && keyToDate(b.date) && isFinite(b.start) && isFinite(b.end) &&
+             b.start >= 0 && b.end <= 1440 && b.end > b.start){
+            blocks.push({
+              id: String(b.id || (b.date + "-" + b.start + "-" + b.end)),
+              date: b.date, start: Number(b.start), end: Number(b.end),
+              reason: b.reason ? String(b.reason).trim().slice(0,60) : ""
+            });
+          }
+        });
+      }
+    }catch(e){}
+    var todayKey = dateKey(addDays(todaySP(), 0)), before = blocks.length;
+    blocks = blocks.filter(function(b){ return b.date >= todayKey; });
+    blocks.sort(function(a,b){
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start;
+    });
+    if(blocks.length !== before){
+      try{ localStorage.setItem(BLOCK_KEY, JSON.stringify(blocks)); }catch(e){}
+    }
+  }
+  function saveBlocks(){
+    try{ localStorage.setItem(BLOCK_KEY, JSON.stringify(blocks)); }catch(e){}
+  }
+  function blocksForDate(dt){
+    if(!dt) return [];
+    var key = dateKey(dt);
+    return blocks.filter(function(b){ return b.date === key; });
+  }
+  /* o serviço ocupa [start, start+dur); bloqueia se cruzar qualquer faixa */
+  function isBlocked(dt, start, dur){
+    var list = blocksForDate(dt);
+    for(var i=0;i<list.length;i++){
+      if(start < list[i].end && list[i].start < start + dur) return true;
+    }
+    return false;
+  }
+  loadBlocks();
+
   /* ---------- aplica valores no catálogo da página ---------- */
   function applyPrices(){
     document.querySelectorAll("[data-id]").forEach(function(card){
@@ -1246,17 +1336,21 @@
   function fmtDateLong(dt){
     return WD_FULL[dt.wd] + ", " + dt.d + " de " + MONTHS[dt.m-1] + " de " + dt.y;
   }
-  function slotsFor(dt){
+  function allSlotsFor(dt){
     if(!dt || !state.service || isManuallyClosed(dt)) return [];
     var dur = durOf(state.service), shifts = HOURS[dt.wd] || [], out = [];
     var t = todaySP(), isToday = sameDay(dt, t);
     shifts.forEach(function(sh){
       for(var s = sh[0]; s + dur <= sh[1]; s += 30){
         if(isToday && s <= t.min) continue;
-        out.push(s);
+        out.push({start:s, blocked:isBlocked(dt, s, dur)});
       }
     });
     return out;
+  }
+  function slotsFor(dt){
+    return allSlotsFor(dt).filter(function(x){ return !x.blocked; })
+                           .map(function(x){ return x.start; });
   }
 
   /* ---------- passo 1: serviços ---------- */
@@ -1342,21 +1436,39 @@
       hint.textContent = fmtDateLong(state.date) + " — não vamos abrir" + (rsn ? " (" + rsn + ")" : "") + ". Volte e escolha outro dia.";
     }else if(state.date && state.service){
       hint.textContent = fmtDateLong(state.date) + " · " + svc(state.service).name +
-        " (" + fmtDur(durOf(state.service)) + "). Pausa para almoço das 13h às 14h.";
+        " (" + fmtDur(durOf(state.service)) + "). Pausa para almoço das 13h às 14h." +
+        (blocksForDate(state.date).length ? " Horários marcados como ocupados já estão reservados." : "");
     }
-    var slots = slotsFor(state.date);
-    empty.hidden = slots.length > 0;
-    slots.forEach(function(s){
+    var slots = allSlotsFor(state.date);
+    var free = slots.filter(function(x){ return !x.blocked; });
+    empty.hidden = free.length > 0;
+    if(free.length === 0){
+      empty.textContent = slots.length > 0
+        ? "Todos os horários deste dia estão ocupados para esse serviço. Volte e escolha outro dia."
+        : "Não há mais horários livres neste dia para esse serviço. Volte e escolha outro dia.";
+    }
+    slots.forEach(function(slot){
+      var s = slot.start;
       var b = document.createElement("button");
-      b.type = "button"; b.className = "bk-time"; b.textContent = fmtClock(s);
-      b.setAttribute("aria-pressed", state.time===s ? "true" : "false");
-      b.addEventListener("click", function(){
-        state.time = s;
-        box.querySelectorAll(".bk-time").forEach(function(x){
-          x.setAttribute("aria-pressed", x===b ? "true" : "false");
+      b.type = "button"; b.className = "bk-time";
+      if(slot.blocked){
+        b.disabled = true;
+        b.setAttribute("aria-label", fmtClock(s) + " — horário ocupado, indisponível");
+        b.innerHTML = "";
+        b.appendChild(document.createTextNode(fmtClock(s)));
+        var sm = document.createElement("small"); sm.textContent = "Ocupado";
+        b.appendChild(sm);
+      }else{
+        b.textContent = fmtClock(s);
+        b.setAttribute("aria-pressed", state.time===s ? "true" : "false");
+        b.addEventListener("click", function(){
+          state.time = s;
+          box.querySelectorAll(".bk-time").forEach(function(x){
+            x.setAttribute("aria-pressed", x===b ? "true" : "false");
+          });
+          updateSummary(); showStep(5);
         });
-        updateSummary(); showStep(5);
-      });
+      }
       box.appendChild(b);
     });
   }
@@ -1422,6 +1534,9 @@
       ev.preventDefault(); state.date = null; state.time = null; updateSummary(); showStep(3); return;
     }
     if(state.time===null){ ev.preventDefault(); showStep(4); return; }
+    if(isBlocked(state.date, state.time, durOf(state.service))){
+      ev.preventDefault(); state.time = null; updateSummary(); showStep(4); return;
+    }
     var ok = true;
     if(!validName()){
       ok = false; $("bk-name").classList.add("invalid"); $("bk-name-err").classList.add("show");
@@ -1504,7 +1619,7 @@
     document.body.style.overflow = "hidden";
     $("pn-pin-view").hidden = unlocked;
     $("pn-edit-view").hidden = !unlocked;
-    if(unlocked){ renderPanel(); renderClosurePanel(); }
+    if(unlocked){ renderPanel(); renderClosurePanel(); renderBlockPanel(); }
     else setTimeout(function(){ $("pn-pin").focus(); }, 60);
   }
   function closePanel(){
@@ -1526,6 +1641,7 @@
       $("pn-edit-view").hidden = false;
       renderPanel();
       renderClosurePanel();
+      renderBlockPanel();
     }else{
       $("pn-pin-err").classList.add("show");
       $("pn-pin").select();
@@ -1676,6 +1792,136 @@
     if(state.step === 4) renderTimes();
   });
 
+  /* ---------- painel: bloquear horários ---------- */
+  function blockMsg(text, ok){
+    var m = $("pn-block-msg");
+    m.textContent = text;
+    m.style.color = ok ? "#3ddc74" : "#ff7a9c";
+    m.classList.add("show");
+  }
+  function fillTimeSelect(sel, selected){
+    if(sel.options.length) { if(selected !== null) sel.value = String(selected); return; }
+    for(var m = 540; m <= 1200; m += 30){
+      var o = document.createElement("option");
+      o.value = String(m); o.textContent = fmtClock(m);
+      sel.appendChild(o);
+    }
+    sel.value = String(selected);
+  }
+  function renderBlockPanel(){
+    var t = todaySP();
+    var dateInput = $("pn-block-date");
+    dateInput.min = dateKey(addDays(t, 0));
+    dateInput.max = dateKey(addDays(t, 90));
+    if(!dateInput.value) dateInput.value = dateKey(addDays(t, 0));
+    fillTimeSelect($("pn-block-start"), 900);
+    fillTimeSelect($("pn-block-end"), 1020);
+
+    var list = $("pn-block-list"); list.innerHTML = "";
+    $("pn-block-empty").hidden = blocks.length > 0;
+    var todayKey = dateKey(addDays(t, 0));
+    blocks.forEach(function(b){
+      var dt = keyToDate(b.date);
+      var li = document.createElement("li"); li.className = "pn-closed-item";
+      var grow = document.createElement("span"); grow.className = "grow";
+      var d = document.createElement("span"); d.className = "d";
+      d.textContent = capFirst(fmtDateLong(dt)) + (b.date === todayKey ? " (hoje)" : "") +
+        " · " + fmtClock(b.start) + " às " + fmtClock(b.end);
+      grow.appendChild(d);
+      var r = document.createElement("span"); r.className = "r";
+      r.textContent = b.reason ? b.reason : "Horário ocupado";
+      grow.appendChild(r);
+      var rm = document.createElement("button");
+      rm.type = "button"; rm.className = "pn-remove"; rm.textContent = "Desbloquear";
+      rm.setAttribute("data-remove-block", b.id);
+      rm.setAttribute("aria-label", "Desbloquear " + fmtDateLong(dt) + ", das " +
+        fmtClock(b.start) + " às " + fmtClock(b.end));
+      li.appendChild(grow); li.appendChild(rm);
+      list.appendChild(li);
+    });
+  }
+  function refreshAfterBlockChange(){
+    saveBlocks();
+    if(state.date && state.time !== null && state.service &&
+       isBlocked(state.date, state.time, durOf(state.service))){
+      state.time = null;
+    }
+    renderBlockPanel();
+    updateSummary();
+    if(state.step === 3) renderDays();
+    if(state.step === 4) renderTimes();
+  }
+  $("pn-add-block").addEventListener("click", function(){
+    var key = $("pn-block-date").value;
+    var dt = key ? keyToDate(key) : null;
+    if(!dt){
+      blockMsg("Escolha a data do bloqueio.", false);
+      $("pn-block-date").focus();
+      return;
+    }
+    var todayKey = dateKey(addDays(todaySP(), 0));
+    if(key < todayKey){
+      blockMsg("Essa data já passou. Escolha hoje ou um dia futuro.", false);
+      return;
+    }
+    if(!(HOURS[dt.wd] && HOURS[dt.wd].length)){
+      blockMsg(capFirst(fmtDateLong(dt)) + " já é dia de fechamento normal (domingo e segunda), não precisa bloquear.", false);
+      return;
+    }
+    if(closures[key]){
+      blockMsg(capFirst(fmtDateLong(dt)) + " já está marcado como dia fechado, não precisa bloquear horários.", false);
+      return;
+    }
+    var start = parseInt($("pn-block-start").value, 10);
+    var end = parseInt($("pn-block-end").value, 10);
+    if(!isFinite(start) || !isFinite(end) || end <= start){
+      blockMsg("O horário de fim precisa ser depois do início. Ex.: 15h às 17h.", false);
+      $("pn-block-end").focus();
+      return;
+    }
+    var reason = $("pn-block-reason").value.trim().slice(0,60);
+    blocks.push({
+      id: key + "-" + start + "-" + end + "-" + Date.now(),
+      date: key, start: start, end: end, reason: reason
+    });
+    blocks.sort(function(a,b){
+      return a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start;
+    });
+    $("pn-block-reason").value = "";
+    refreshAfterBlockChange();
+    blockMsg("Bloqueado neste aparelho: " + fmtDateLong(dt) + ", das " + fmtClock(start) +
+      " às " + fmtClock(end) + (reason ? " (" + reason + ")" : "") +
+      ". No agendamento esse horário aparece como ocupado.", true);
+  });
+  $("pn-block-list").addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-remove-block]") : null;
+    if(!btn) return;
+    var id = btn.getAttribute("data-remove-block");
+    var found = null;
+    blocks = blocks.filter(function(b){
+      if(b.id === id){ found = b; return false; }
+      return true;
+    });
+    if(!found) return;
+    refreshAfterBlockChange();
+    var dt = keyToDate(found.date);
+    blockMsg("Desbloqueado neste aparelho: " + (dt ? fmtDateLong(dt) : found.date) +
+      ", das " + fmtClock(found.start) + " às " + fmtClock(found.end) +
+      ". O horário voltou a ficar livre para agendar.", true);
+  });
+  window.addEventListener("storage", function(ev){
+    if(ev.key !== BLOCK_KEY) return;
+    loadBlocks();
+    if(state.date && state.time !== null && state.service &&
+       isBlocked(state.date, state.time, durOf(state.service))){
+      state.time = null;
+    }
+    renderBlockPanel();
+    updateSummary();
+    if(state.step === 3) renderDays();
+    if(state.step === 4) renderTimes();
+  });
+
   function renderPanel(){
     var box = $("pn-list"); box.innerHTML = "";
     GROUPS.forEach(function(g){
@@ -1745,6 +1991,7 @@
   /* ---------- início ---------- */
   applyPrices();
   renderClosurePanel();
+  renderBlockPanel();
   renderServices();
   renderDays();
   updateSummary();
