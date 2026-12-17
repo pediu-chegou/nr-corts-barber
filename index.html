@@ -1435,15 +1435,14 @@
       return;
     }
     var s = svc(state.service);
-    var msg = "✅ Agendamento confirmado — NR Cort's Barber\n\n" +
+    var msg = "✅ Horário agendado\n" +
       "Cliente: " + $("bk-name").value.trim() + "\n" +
-      "WhatsApp do cliente: " + $("bk-phone").value.trim() + "\n" +
-      "Serviço: " + s.name + "\n" +
-      "Valor: " + fmtPrice(priceOf(s.id)) + "\n" +
-      "Barbeiro: " + state.barber + "\n" +
       "Dia: " + fmtDateLong(state.date) + "\n" +
       "Horário: " + fmtClock(state.time) + " às " + fmtClock(state.time + durOf(s.id)) +
-        " (" + fmtDur(durOf(s.id)) + ")";
+        " (" + fmtDur(durOf(s.id)) + ")\n" +
+      "Serviço: " + s.name + " — " + fmtPrice(priceOf(s.id)) + "\n" +
+      "Barbeiro: " + state.barber + "\n" +
+      "WhatsApp do cliente: " + $("bk-phone").value.trim();
     this.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
   });
 
