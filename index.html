@@ -366,6 +366,68 @@
   .pn-restore{background:var(--bg2);border:1px solid var(--line2)!important;color:var(--txt)}
   .pn-msg{display:none;text-align:center;color:#3ddc74;font-size:14px;font-weight:800;margin:14px 0 0}
   .pn-msg.show{display:block}
+
+  /* aviso de fechamento no topo */
+  .closed-banner{
+    text-align:center;color:#fff;
+    background:linear-gradient(90deg,#8f0f33,#c40f45 45%,#7b1e9e);
+    border-bottom:1px solid rgba(255,255,255,.35);
+    padding:13px 18px calc(13px + 0px);box-shadow:0 10px 28px rgba(0,0,0,.45);
+  }
+  .closed-banner[hidden]{display:none}
+  .closed-banner strong{font-size:17px;font-weight:800;letter-spacing:.01em}
+  .closed-banner .reason{font-size:14.5px;font-weight:600;color:#ffe3ec}
+  .closed-banner small{display:block;margin-top:2px;font-size:12.5px;font-weight:600;color:rgba(255,255,255,.85)}
+
+  /* funcionamento no painel */
+  .pn-sec{
+    background:var(--bg2);border:1px solid var(--line);border-radius:18px;
+    padding:18px;margin:0 0 22px;
+  }
+  .pn-sec h4{margin:0 0 6px;font-size:16.5px;font-weight:800}
+  .pn-sec .pn-status{margin:0 0 14px;color:var(--mut);font-size:14px;line-height:1.5}
+  .pn-sec .pn-status b{color:#fff}
+  .pn-field{margin-bottom:12px}
+  .pn-field label{display:block;font-size:13px;font-weight:800;margin-bottom:7px}
+  .pn-field input{
+    width:100%;min-height:52px;border-radius:13px;border:1.5px solid var(--line2);
+    background:var(--card);color:var(--txt);font:inherit;font-size:15.5px;font-weight:600;padding:0 14px;
+  }
+  .pn-field input:focus{outline:none;border-color:var(--cyan)}
+  .pn-field input:disabled{opacity:.45}
+  .pn-toggle{
+    width:100%;min-height:62px;border:none;border-radius:16px;cursor:pointer;font-family:inherit;
+    font-size:17px;font-weight:800;color:#fff;padding:10px 16px;line-height:1.25;
+    background:linear-gradient(90deg,#c40f45,#ff1e4d 55%,#ff2ea6);
+    box-shadow:0 12px 30px rgba(255,30,77,.35);
+  }
+  .pn-toggle.reopen{background:var(--grad);box-shadow:0 12px 30px rgba(80,40,220,.4)}
+  .pn-toggle:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+  .pn-secondary{
+    width:100%;min-height:50px;margin-top:10px;border-radius:14px;cursor:pointer;font-family:inherit;
+    background:var(--card);border:1px solid var(--line2);color:var(--txt);font-size:14.5px;font-weight:800;
+  }
+  .pn-secondary[hidden]{display:none}
+  .pn-divider{border:none;border-top:1px solid var(--line2);margin:20px 0}
+  .pn-date-grid{display:grid;grid-template-columns:1fr;gap:0}
+  @media(min-width:560px){.pn-date-grid{grid-template-columns:1fr 1fr;gap:12px}}
+  .pn-closed-title{margin:18px 0 10px;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--cyan)}
+  .pn-closed-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+  .pn-closed-item{
+    display:flex;align-items:center;gap:12px;background:var(--card);
+    border:1px solid var(--line2);border-radius:14px;padding:12px 14px;
+  }
+  .pn-closed-item .grow{flex:1;min-width:0}
+  .pn-closed-item .d{display:block;font-size:14.5px;font-weight:800;line-height:1.35}
+  .pn-closed-item .r{display:block;color:var(--mut);font-size:13px;font-weight:600;margin-top:2px;line-height:1.4}
+  .pn-remove{
+    flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:12px;cursor:pointer;font-family:inherit;
+    background:rgba(255,30,77,.14);border:1px solid rgba(255,30,77,.5);color:#ff8fab;
+    font-size:13.5px;font-weight:800;
+  }
+  .pn-empty{color:var(--dim);font-size:13.5px;line-height:1.55;margin:0}
+  .pn-close-msg{display:none;color:#3ddc74;font-size:14px;font-weight:800;line-height:1.5;margin:14px 0 0}
+  .pn-close-msg.show{display:block}
   @media(max-width:420px){
     .pn-row{grid-template-columns:1fr 96px 82px;gap:8px}
     .bk-card{padding:18px 14px}
@@ -407,6 +469,11 @@
 </style>
 </head>
 <body>
+
+<div class="closed-banner" id="closed-banner" role="alert" hidden>
+  <strong>Hoje não vamos abrir</strong><span class="reason" id="closed-banner-reason"></span>
+  <small>Os agendamentos para os próximos dias continuam abertos.</small>
+</div>
 
 <!-- ============ INÍCIO ============ -->
 <header class="hero" id="inicio">
@@ -547,7 +614,7 @@
 
       <div class="bk-panel" data-panel="3" hidden>
         <h3>Escolha o dia</h3>
-        <p class="hint">Atendemos de terça a sábado. Domingo e segunda a barbearia fecha.</p>
+        <p class="hint">Atendemos de terça a sábado. Domingo, segunda e dias marcados como fechados não aceitam agendamento.</p>
         <div class="bk-days" id="bk-days"></div>
       </div>
 
@@ -818,7 +885,7 @@
       <button type="button" class="pn-close" id="pn-close" aria-label="Fechar painel">✕</button>
     </div>
     <div id="pn-pin-view">
-      <p class="pn-sub" style="text-align:center">Digite o PIN para editar preços e durações.</p>
+      <p class="pn-sub" style="text-align:center">Digite o PIN para editar preços, durações e o funcionamento.</p>
       <div class="pn-pin">
         <label class="sr-only" for="pn-pin">PIN de acesso</label>
         <input id="pn-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" />
@@ -827,7 +894,38 @@
       </div>
     </div>
     <div id="pn-edit-view" hidden>
-      <p class="pn-sub">Altere o preço e a duração de cada serviço e toque em <b style="color:var(--txt)">Salvar alterações</b>. A alteração vale neste aparelho; para publicar os novos valores para todos os clientes, é só pedir a atualização do aplicativo.</p>
+      <p class="pn-sub">Altere preços, durações e o funcionamento da barbearia. As alterações valem neste aparelho; para publicar para todos os clientes, é só pedir a atualização do aplicativo.</p>
+
+      <div class="pn-sec" aria-labelledby="pn-func-t">
+        <h4 id="pn-func-t">Funcionamento</h4>
+        <p class="pn-status" id="pn-today-status"></p>
+        <div class="pn-field">
+          <label for="pn-today-reason">Motivo / recado de hoje (opcional)</label>
+          <input id="pn-today-reason" type="text" maxlength="80" placeholder="Ex.: feriado, manutenção, imprevisto…" autocomplete="off" />
+        </div>
+        <button type="button" class="pn-toggle" id="pn-toggle-today">Hoje não vamos abrir</button>
+        <button type="button" class="pn-secondary" id="pn-save-reason" hidden>Salvar recado de hoje</button>
+
+        <hr class="pn-divider" />
+
+        <div class="pn-date-grid">
+          <div class="pn-field">
+            <label for="pn-close-date">Fechar outro dia</label>
+            <input id="pn-close-date" type="date" />
+          </div>
+          <div class="pn-field">
+            <label for="pn-close-reason">Motivo / recado (opcional)</label>
+            <input id="pn-close-reason" type="text" maxlength="80" placeholder="Ex.: feriado, viagem…" autocomplete="off" />
+          </div>
+        </div>
+        <button type="button" class="pn-secondary" id="pn-add-closed" style="margin-top:0">Fechar este dia</button>
+
+        <p class="pn-closed-title">Dias fechados manualmente</p>
+        <ul class="pn-closed-list" id="pn-closed-list"></ul>
+        <p class="pn-empty" id="pn-closed-empty">Nenhum dia fechado manualmente. Domingo e segunda já são dias de fechamento normal.</p>
+        <p class="pn-close-msg" id="pn-close-msg" role="status"></p>
+      </div>
+
       <div id="pn-list"></div>
       <div class="pn-actions">
         <button type="button" class="btn btn-grad" id="pn-save">Salvar alterações</button>
@@ -872,44 +970,99 @@
   };
   var DAYS = ["domingo","segunda","terça","quarta","quinta","sexta","sábado"];
   function fmt(m){ var h=Math.floor(m/60), mm=m%60; return mm? h+"h"+(mm<10?"0":"")+mm : h+"h"; }
+  var CLOSURE_KEY = "nr-corts-fechamentos-v1";
+  function pad2(v){ return (v<10?"0":"")+v; }
+  function loadClosures(){
+    try{
+      var raw = JSON.parse(localStorage.getItem(CLOSURE_KEY) || "null");
+      if(raw && typeof raw === "object" && !Array.isArray(raw)) return raw;
+    }catch(e){}
+    return {};
+  }
   function nowSP(){
     try{
-      var parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+      var parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
       var map={}; parts.forEach(function(p){map[p.type]=p.value;});
       var wd={Sun:0,Mon:1,Tue:2,Wed:3,Thu:4,Fri:5,Sat:6}[map.weekday];
       var h=parseInt(map.hour,10)%24;
-      return {day:wd, min:h*60+parseInt(map.minute,10)};
+      return {day:wd, y:+map.year, m:+map.month, d:+map.day, min:h*60+parseInt(map.minute,10)};
     }catch(e){
-      var d=new Date(); return {day:d.getDay(), min:d.getHours()*60+d.getMinutes()};
+      var d=new Date();
+      return {day:d.getDay(), y:d.getFullYear(), m:d.getMonth()+1, d:d.getDate(), min:d.getHours()*60+d.getMinutes()};
     }
   }
   function updateStatus(){
     var n=nowSP(), today=HOURS[n.day]||[], el=document.getElementById("status"), txt=document.getElementById("status-txt");
-    var open=null, next=null;
-    for(var i=0;i<today.length;i++){
-      if(n.min>=today[i][0] && n.min<today[i][1]) open=today[i];
-      else if(n.min<today[i][0] && !next) next={day:n.day, at:today[i][0]};
+    var closures=loadClosures();
+    var todayKey=n.y+"-"+pad2(n.m)+"-"+pad2(n.d);
+    var manual=closures[todayKey] || null;
+    var reason=manual && manual.reason ? String(manual.reason).trim() : "";
+
+    var banner=document.getElementById("closed-banner");
+    if(banner){
+      banner.hidden=!manual;
+      var rEl=document.getElementById("closed-banner-reason");
+      if(rEl) rEl.textContent=reason ? " · "+reason : "";
     }
-    if(!open && !next){
-      for(var d=1;d<=7;d++){
-        var day=(n.day+d)%7;
-        if(HOURS[day].length){ next={day:day, at:HOURS[day][0][0]}; break; }
+
+    var open=null;
+    if(!manual){
+      for(var i=0;i<today.length;i++){
+        if(n.min>=today[i][0] && n.min<today[i][1]) open=today[i];
       }
+    }
+    var next=null;
+    if(!open){
+      for(var off=0;off<=14 && !next;off++){
+        var dt=new Date(Date.UTC(n.y,n.m-1,n.d+off,12));
+        var key=dt.getUTCFullYear()+"-"+pad2(dt.getUTCMonth()+1)+"-"+pad2(dt.getUTCDate());
+        if(closures[key]) continue;
+        var shifts=HOURS[dt.getUTCDay()]||[];
+        for(var s=0;s<shifts.length;s++){
+          if(off>0 || n.min<shifts[s][0]){ next={off:off, day:dt.getUTCDay(), at:shifts[s][0]}; break; }
+        }
+      }
+    }
+    function nextLabel(){
+      if(!next) return "";
+      var when=next.off===0?"hoje":next.off===1?"amanhã":DAYS[next.day];
+      return "abre "+when+" às "+fmt(next.at);
     }
     if(open){
       el.className="status open";
       txt.textContent="Aberto agora · fecha às "+fmt(open[1]);
+    }else if(manual){
+      el.className="status closed";
+      txt.textContent="Hoje não vamos abrir"+(next?" · "+nextLabel():"");
     }else{
       el.className="status closed";
-      txt.textContent = next
-        ? "Fechado agora · abre "+(next.day===n.day?"hoje":DAYS[next.day])+" às "+fmt(next.at)
-        : "Ter a sáb · até 20h";
+      txt.textContent = next ? "Fechado agora · "+nextLabel() : "Ter a sáb · até 20h";
     }
     var rows=document.querySelectorAll("#hours li");
-    rows.forEach(function(li){ li.classList.toggle("today", parseInt(li.getAttribute("data-day"),10)===n.day); });
+    rows.forEach(function(li){
+      var isToday=parseInt(li.getAttribute("data-day"),10)===n.day;
+      li.classList.toggle("today", isToday);
+      var span=li.querySelector("span");
+      if(!span) return;
+      if(isToday && manual){
+        if(span.getAttribute("data-orig")===null){
+          span.setAttribute("data-orig", span.textContent);
+          span.setAttribute("data-orig-class", span.className);
+        }
+        span.textContent="Fechado hoje";
+        span.className="closed";
+      }else if(span.getAttribute("data-orig")!==null){
+        span.textContent=span.getAttribute("data-orig");
+        span.className=span.getAttribute("data-orig-class")||"";
+      }
+    });
   }
   updateStatus();
   setInterval(updateStatus, 60000);
+  window.addEventListener("nr-closures-changed", updateStatus);
+  window.addEventListener("storage", function(ev){
+    if(ev.key===CLOSURE_KEY) updateStatus();
+  });
 
   /* Filtro de serviços */
   var filters=document.querySelectorAll(".filter");
@@ -999,6 +1152,49 @@
     return mm ? h + "h" + (mm<10?"0":"") + mm : h + "h";
   }
 
+  /* ---------- fechamentos manuais (hoje / dias futuros) ---------- */
+  var CLOSURE_KEY = "nr-corts-fechamentos-v1";
+  var closures = {};
+  function pad2(v){ return (v<10?"0":"")+v; }
+  function dateKey(dt){ return dt.y + "-" + pad2(dt.m) + "-" + pad2(dt.d); }
+  function keyToDate(key){
+    var p = String(key).split("-");
+    if(p.length!==3) return null;
+    var y=+p[0], m=+p[1], d=+p[2];
+    if(!y || m<1 || m>12 || d<1 || d>31) return null;
+    var dt = new Date(Date.UTC(y, m-1, d, 12));
+    if(dt.getUTCFullYear()!==y || dt.getUTCMonth()!==m-1 || dt.getUTCDate()!==d) return null;
+    return {y:y, m:m, d:d, wd:dt.getUTCDay()};
+  }
+  function loadClosures(){
+    closures = {};
+    try{
+      var raw = JSON.parse(localStorage.getItem(CLOSURE_KEY) || "null");
+      if(raw && typeof raw === "object" && !Array.isArray(raw)){
+        Object.keys(raw).forEach(function(key){
+          if(keyToDate(key)){
+            var reason = raw[key] && raw[key].reason ? String(raw[key].reason).trim().slice(0,80) : "";
+            closures[key] = {reason:reason};
+          }
+        });
+      }
+    }catch(e){}
+    /* limpa dias que já passaram */
+    var todayKey = dateKey(todaySP()), changed = false;
+    Object.keys(closures).forEach(function(key){
+      if(key < todayKey){ delete closures[key]; changed = true; }
+    });
+    if(changed){
+      try{ localStorage.setItem(CLOSURE_KEY, JSON.stringify(closures)); }catch(e){}
+    }
+  }
+  function saveClosures(){
+    try{ localStorage.setItem(CLOSURE_KEY, JSON.stringify(closures)); }catch(e){}
+    try{ window.dispatchEvent(new Event("nr-closures-changed")); }catch(e){}
+  }
+  function isManuallyClosed(dt){ return !!(dt && closures[dateKey(dt)]); }
+  loadClosures();
+
   /* ---------- aplica valores no catálogo da página ---------- */
   function applyPrices(){
     document.querySelectorAll("[data-id]").forEach(function(card){
@@ -1051,7 +1247,7 @@
     return WD_FULL[dt.wd] + ", " + dt.d + " de " + MONTHS[dt.m-1] + " de " + dt.y;
   }
   function slotsFor(dt){
-    if(!dt || !state.service) return [];
+    if(!dt || !state.service || isManuallyClosed(dt)) return [];
     var dur = durOf(state.service), shifts = HOURS[dt.wd] || [], out = [];
     var t = todaySP(), isToday = sameDay(dt, t);
     shifts.forEach(function(sh){
@@ -1111,14 +1307,16 @@
     var t = todaySP();
     for(var i=0;i<14;i++){
       var dt = addDays(t, i);
-      var closed = !(HOURS[dt.wd] && HOURS[dt.wd].length);
+      var manual = isManuallyClosed(dt);
+      var closed = manual || !(HOURS[dt.wd] && HOURS[dt.wd].length);
+      var manualReason = manual && closures[dateKey(dt)].reason ? closures[dateKey(dt)].reason : "";
       var noSlots = !closed && state.service && slotsFor(dt).length===0;
       var b = document.createElement("button");
       b.type = "button"; b.className = "bk-day";
       b.setAttribute("aria-pressed", sameDay(state.date, dt) ? "true" : "false");
-      b.setAttribute("aria-label", fmtDateLong(dt) + (closed ? " — fechado" : noSlots ? " — sem horários" : ""));
+      b.setAttribute("aria-label", fmtDateLong(dt) + (manual ? " — não vamos abrir" + (manualReason ? ": " + manualReason : "") : closed ? " — fechado" : noSlots ? " — sem horários" : ""));
       b.innerHTML = '<span class="wd"></span><span class="dm"></span><span class="mo"></span>' +
-        (closed ? '<span class="closed-lbl">Fechado</span>' : noSlots ? '<span class="closed-lbl">Lotado</span>' : '');
+        (manual ? '<span class="closed-lbl">Não abre</span>' : closed ? '<span class="closed-lbl">Fechado</span>' : noSlots ? '<span class="closed-lbl">Lotado</span>' : '');
       b.querySelector(".wd").textContent = i===0 ? "Hoje" : WD_SHORT[dt.wd];
       b.querySelector(".dm").textContent = dt.d;
       b.querySelector(".mo").textContent = MONTHS_SHORT[dt.m-1];
@@ -1139,7 +1337,10 @@
   function renderTimes(){
     var box = $("bk-times"); box.innerHTML = "";
     var hint = $("bk-time-hint"), empty = $("bk-time-empty");
-    if(state.date && state.service){
+    if(state.date && isManuallyClosed(state.date)){
+      var rsn = closures[dateKey(state.date)].reason;
+      hint.textContent = fmtDateLong(state.date) + " — não vamos abrir" + (rsn ? " (" + rsn + ")" : "") + ". Volte e escolha outro dia.";
+    }else if(state.date && state.service){
       hint.textContent = fmtDateLong(state.date) + " · " + svc(state.service).name +
         " (" + fmtDur(durOf(state.service)) + "). Pausa para almoço das 13h às 14h.";
     }
@@ -1217,6 +1418,9 @@
     if(!state.service){ ev.preventDefault(); showStep(1); return; }
     if(!state.barber){ ev.preventDefault(); showStep(2); return; }
     if(!state.date){ ev.preventDefault(); showStep(3); return; }
+    if(isManuallyClosed(state.date)){
+      ev.preventDefault(); state.date = null; state.time = null; updateSummary(); showStep(3); return;
+    }
     if(state.time===null){ ev.preventDefault(); showStep(4); return; }
     var ok = true;
     if(!validName()){
@@ -1301,7 +1505,7 @@
     document.body.style.overflow = "hidden";
     $("pn-pin-view").hidden = unlocked;
     $("pn-edit-view").hidden = !unlocked;
-    if(unlocked) renderPanel();
+    if(unlocked){ renderPanel(); renderClosurePanel(); }
     else setTimeout(function(){ $("pn-pin").focus(); }, 60);
   }
   function closePanel(){
@@ -1322,6 +1526,7 @@
       $("pn-pin-view").hidden = true;
       $("pn-edit-view").hidden = false;
       renderPanel();
+      renderClosurePanel();
     }else{
       $("pn-pin-err").classList.add("show");
       $("pn-pin").select();
@@ -1329,6 +1534,148 @@
   }
   $("pn-enter").addEventListener("click", tryPin);
   $("pn-pin").addEventListener("keydown", function(ev){ if(ev.key==="Enter") tryPin(); });
+
+  /* ---------- painel: funcionamento ---------- */
+  function closeMsg(text, ok){
+    var m = $("pn-close-msg");
+    m.textContent = text;
+    m.style.color = ok ? "#3ddc74" : "#ff7a9c";
+    m.classList.add("show");
+  }
+  function capFirst(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+  function renderClosurePanel(){
+    var t = todaySP(), today = addDays(t, 0), todayKey = dateKey(today);
+    var entry = closures[todayKey] || null;
+    var normallyClosed = !(HOURS[today.wd] && HOURS[today.wd].length);
+    var status = $("pn-today-status");
+    if(entry){
+      status.innerHTML = "";
+      status.appendChild(document.createTextNode("Hoje, " + fmtDateLong(today) + ": "));
+      var b = document.createElement("b"); b.textContent = "não vamos abrir";
+      status.appendChild(b);
+      status.appendChild(document.createTextNode(". O aviso aparece no topo do app e hoje não aceita agendamento."));
+    }else if(normallyClosed){
+      status.textContent = "Hoje, " + fmtDateLong(today) + ", já é dia de fechamento normal da barbearia.";
+    }else{
+      status.textContent = "Hoje, " + fmtDateLong(today) + ", a barbearia abre no horário normal.";
+    }
+    var toggle = $("pn-toggle-today");
+    toggle.textContent = entry ? "Reabrir hoje" : "Hoje não vamos abrir";
+    toggle.classList.toggle("reopen", !!entry);
+    toggle.disabled = normallyClosed && !entry;
+    var reasonInput = $("pn-today-reason");
+    reasonInput.disabled = normallyClosed && !entry;
+    if(entry && document.activeElement !== reasonInput) reasonInput.value = entry.reason || "";
+    $("pn-save-reason").hidden = !entry;
+
+    var dateInput = $("pn-close-date");
+    dateInput.min = dateKey(addDays(t, 1));
+    dateInput.max = dateKey(addDays(t, 90));
+
+    var list = $("pn-closed-list"); list.innerHTML = "";
+    var keys = Object.keys(closures).sort();
+    $("pn-closed-empty").hidden = keys.length > 0;
+    keys.forEach(function(key){
+      var dt = keyToDate(key);
+      var li = document.createElement("li"); li.className = "pn-closed-item";
+      var grow = document.createElement("span"); grow.className = "grow";
+      var d = document.createElement("span"); d.className = "d";
+      d.textContent = capFirst(fmtDateLong(dt)) + (key === todayKey ? " (hoje)" : "");
+      grow.appendChild(d);
+      if(closures[key].reason){
+        var r = document.createElement("span"); r.className = "r";
+        r.textContent = closures[key].reason;
+        grow.appendChild(r);
+      }
+      var rm = document.createElement("button");
+      rm.type = "button"; rm.className = "pn-remove"; rm.textContent = "Remover";
+      rm.setAttribute("data-remove-closed", key);
+      rm.setAttribute("aria-label", "Remover fechamento de " + fmtDateLong(dt));
+      li.appendChild(grow); li.appendChild(rm);
+      list.appendChild(li);
+    });
+  }
+  function refreshAfterClosureChange(){
+    saveClosures();
+    var cleared = false;
+    if(state.date && isManuallyClosed(state.date)){
+      state.date = null; state.time = null; cleared = true;
+    }
+    renderClosurePanel();
+    updateSummary();
+    if(cleared && state.step > 3) showStep(3);
+    else{
+      if(state.step === 3) renderDays();
+      if(state.step === 4) renderTimes();
+    }
+  }
+  $("pn-toggle-today").addEventListener("click", function(){
+    var today = addDays(todaySP(), 0), key = dateKey(today);
+    if(closures[key]){
+      delete closures[key];
+      $("pn-today-reason").value = "";
+      refreshAfterClosureChange();
+      closeMsg("Barbearia reaberta para hoje neste aparelho. O aviso saiu do topo e os horários de hoje voltaram.", true);
+    }else{
+      closures[key] = {reason: $("pn-today-reason").value.trim().slice(0,80)};
+      refreshAfterClosureChange();
+      closeMsg("Hoje marcado como fechado neste aparelho. O aviso já aparece no topo do app e hoje não aceita agendamento.", true);
+    }
+  });
+  $("pn-save-reason").addEventListener("click", function(){
+    var key = dateKey(addDays(todaySP(), 0));
+    if(!closures[key]) return;
+    closures[key] = {reason: $("pn-today-reason").value.trim().slice(0,80)};
+    refreshAfterClosureChange();
+    closeMsg("Recado de hoje salvo neste aparelho.", true);
+  });
+  $("pn-add-closed").addEventListener("click", function(){
+    var key = $("pn-close-date").value;
+    var dt = key ? keyToDate(key) : null;
+    if(!dt){
+      closeMsg("Escolha a data do dia que não vai abrir.", false);
+      $("pn-close-date").focus();
+      return;
+    }
+    var todayKey = dateKey(addDays(todaySP(), 0));
+    if(key <= todayKey){
+      closeMsg("Para hoje, use o botão “Hoje não vamos abrir”. Aqui escolha um dia futuro.", false);
+      return;
+    }
+    if(closures[key]){
+      closeMsg(capFirst(fmtDateLong(dt)) + " já está marcado como fechado.", false);
+      return;
+    }
+    if(!(HOURS[dt.wd] && HOURS[dt.wd].length)){
+      closeMsg(capFirst(fmtDateLong(dt)) + " já é dia de fechamento normal (domingo e segunda).", false);
+      return;
+    }
+    closures[key] = {reason: $("pn-close-reason").value.trim().slice(0,80)};
+    $("pn-close-date").value = "";
+    $("pn-close-reason").value = "";
+    refreshAfterClosureChange();
+    closeMsg(capFirst(fmtDateLong(dt)) + " marcado como fechado neste aparelho. Esse dia não aceita agendamento.", true);
+  });
+  $("pn-closed-list").addEventListener("click", function(ev){
+    var btn = ev.target.closest ? ev.target.closest("[data-remove-closed]") : null;
+    if(!btn) return;
+    var key = btn.getAttribute("data-remove-closed");
+    var dt = keyToDate(key);
+    if(!closures[key]) return;
+    delete closures[key];
+    if(key === dateKey(addDays(todaySP(), 0))) $("pn-today-reason").value = "";
+    refreshAfterClosureChange();
+    closeMsg((dt ? capFirst(fmtDateLong(dt)) : "Dia") + " reaberto neste aparelho.", true);
+  });
+  window.addEventListener("storage", function(ev){
+    if(ev.key !== CLOSURE_KEY) return;
+    loadClosures();
+    if(state.date && isManuallyClosed(state.date)){ state.date = null; state.time = null; }
+    renderClosurePanel();
+    updateSummary();
+    if(state.step === 3) renderDays();
+    if(state.step === 4) renderTimes();
+  });
 
   function renderPanel(){
     var box = $("pn-list"); box.innerHTML = "";
@@ -1398,6 +1745,7 @@
 
   /* ---------- início ---------- */
   applyPrices();
+  renderClosurePanel();
   renderServices();
   renderDays();
   updateSummary();
