@@ -227,6 +227,151 @@
   footer{margin-top:40px;padding:22px 0 6px;border-top:1px solid var(--line2);color:var(--dim);font-size:13px;line-height:1.6;text-align:center}
   footer b{color:var(--mut)}
 
+  /* ---------- AGENDAMENTO ---------- */
+  .bk-card{background:var(--card);border:1px solid var(--line2);border-radius:24px;padding:22px}
+  .bk-steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:0 0 20px;padding:0}
+  .bk-steps button{
+    width:100%;min-height:52px;border-radius:14px;border:1px solid var(--line2);background:var(--bg2);
+    color:var(--dim);font:inherit;font-size:11.5px;font-weight:800;cursor:pointer;padding:6px 2px;line-height:1.25;
+  }
+  .bk-steps button .n{display:block;font-family:"Playfair Display",Georgia,serif;font-size:17px;margin-bottom:1px}
+  .bk-steps button.done{color:var(--cyan);border-color:var(--line)}
+  .bk-steps button.current{background:var(--grad);border-color:transparent;color:#fff}
+  .bk-panel h3{margin:0 0 4px;font-size:19px;font-weight:800}
+  .bk-panel .hint{margin:0 0 16px;color:var(--mut);font-size:14px;line-height:1.5}
+  .bk-group{margin:18px 0 10px;font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan)}
+  .bk-group:first-of-type{margin-top:6px}
+  .bk-opts{display:grid;grid-template-columns:1fr;gap:10px}
+  @media(min-width:720px){.bk-opts{grid-template-columns:1fr 1fr}}
+  .bk-opt{
+    display:flex;align-items:center;gap:12px;text-align:left;width:100%;cursor:pointer;
+    background:var(--bg2);border:1.5px solid var(--line2);border-radius:16px;padding:15px 16px;
+    color:var(--txt);font:inherit;min-height:64px;
+  }
+  .bk-opt .grow{flex:1;min-width:0}
+  .bk-opt .name{display:block;font-size:15.5px;font-weight:800;line-height:1.3}
+  .bk-opt .meta{display:block;color:var(--mut);font-size:13px;font-weight:600;margin-top:3px}
+  .bk-opt .val{
+    font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:24px;white-space:nowrap;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .bk-opt .check{
+    flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:2px solid var(--line2);
+    display:grid;place-items:center;color:#fff;font-size:14px;font-weight:800;
+  }
+  .bk-opt[aria-pressed="true"]{border-color:transparent;background:linear-gradient(var(--card2),var(--card2)) padding-box,var(--grad) border-box}
+  .bk-opt[aria-pressed="true"] .check{background:var(--grad);border-color:transparent}
+  .bk-opt[aria-pressed="true"] .check::after{content:"✓"}
+  .bk-days{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(min-width:720px){.bk-days{grid-template-columns:repeat(7,1fr)}}
+  .bk-day{
+    border:1.5px solid var(--line2);background:var(--bg2);border-radius:15px;color:var(--txt);
+    font:inherit;cursor:pointer;padding:11px 4px 10px;text-align:center;min-height:76px;
+  }
+  .bk-day .wd{display:block;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+  .bk-day .dm{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:23px;line-height:1.15;margin:2px 0}
+  .bk-day .mo{display:block;font-size:11.5px;font-weight:700;color:var(--dim)}
+  .bk-day[aria-pressed="true"]{border-color:transparent;background:var(--grad);color:#fff}
+  .bk-day[aria-pressed="true"] .wd,.bk-day[aria-pressed="true"] .mo{color:#fff}
+  .bk-day:disabled{opacity:.38;cursor:not-allowed}
+  .bk-day .closed-lbl{display:block;font-size:10.5px;font-weight:800;color:var(--red);margin-top:2px}
+  .bk-times{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  @media(min-width:720px){.bk-times{grid-template-columns:repeat(6,1fr)}}
+  .bk-time{
+    min-height:52px;border-radius:14px;border:1.5px solid var(--line2);background:var(--bg2);
+    color:var(--txt);font:inherit;font-size:15.5px;font-weight:800;cursor:pointer;
+  }
+  .bk-time[aria-pressed="true"]{background:var(--grad);border-color:transparent;color:#fff}
+  .bk-empty{color:var(--mut);font-size:14.5px;line-height:1.55;background:var(--bg2);border:1px solid var(--line2);border-radius:14px;padding:16px}
+  .bk-field{margin-bottom:14px}
+  .bk-field label{display:block;font-size:13.5px;font-weight:800;margin-bottom:7px}
+  .bk-field input{
+    width:100%;min-height:56px;border-radius:14px;border:1.5px solid var(--line2);
+    background:var(--bg2);color:var(--txt);font:inherit;font-size:16px;font-weight:600;padding:0 16px;
+  }
+  .bk-field input:focus{outline:none;border-color:var(--cyan)}
+  .bk-field input.invalid{border-color:var(--red)}
+  .bk-err{color:#ff7a9c;font-size:13.5px;font-weight:700;margin:7px 2px 0;display:none}
+  .bk-err.show{display:block}
+  .bk-summary{
+    background:linear-gradient(150deg,var(--card2),var(--bg2));border:1px solid var(--line);
+    border-radius:18px;padding:18px;margin:18px 0 16px;
+  }
+  .bk-summary h4{margin:0 0 12px;font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
+  .bk-summary dl{margin:0;display:grid;gap:9px}
+  .bk-summary .line{display:flex;justify-content:space-between;gap:14px;font-size:14.5px}
+  .bk-summary dt{color:var(--mut);font-weight:600}
+  .bk-summary dd{margin:0;font-weight:800;text-align:right}
+  .bk-summary .total{border-top:1px solid var(--line2);padding-top:11px;align-items:center}
+  .bk-summary .total dd{
+    font-family:"Playfair Display",Georgia,serif;font-size:30px;line-height:1;
+    background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .bk-confirm{width:100%;min-height:60px;font-size:16.5px;border:none;cursor:pointer;font-family:inherit}
+  .bk-pay-note{text-align:center;color:var(--dim);font-size:13px;margin:12px 0 0;line-height:1.5}
+  .bk-nav{display:flex;gap:10px;margin-top:20px}
+  .bk-nav button{
+    min-height:52px;border-radius:14px;font:inherit;font-size:15px;font-weight:800;cursor:pointer;padding:0 22px;
+  }
+  #bk-back{background:var(--bg2);border:1px solid var(--line2);color:var(--txt)}
+  #bk-next{flex:1;background:var(--grad);border:none;color:#fff}
+  #bk-next:disabled{opacity:.4;cursor:not-allowed}
+  .bk-nav .spacer{flex:1}
+
+  /* ---------- PAINEL DO BARBEIRO ---------- */
+  .pn-open{
+    background:none;border:none;color:var(--dim);font:inherit;font-size:13px;font-weight:700;
+    cursor:pointer;min-height:44px;padding:0 10px;text-decoration:underline;text-underline-offset:3px;
+  }
+  .pn-overlay{
+    position:fixed;inset:0;z-index:90;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);
+    display:flex;align-items:flex-end;justify-content:center;padding:0;
+  }
+  .pn-overlay[hidden]{display:none}
+  @media(min-width:720px){.pn-overlay{align-items:center;padding:20px}}
+  .pn-card{
+    width:min(620px,100%);max-height:92svh;overflow-y:auto;background:var(--card);
+    border:1px solid var(--line2);border-radius:24px 24px 0 0;padding:24px 20px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  }
+  @media(min-width:720px){.pn-card{border-radius:24px}}
+  .pn-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+  .pn-head h3{margin:0;font-family:"Playfair Display",Georgia,serif;font-weight:700;font-size:26px;text-transform:uppercase;letter-spacing:.02em}
+  .pn-close{
+    flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);
+    background:var(--bg2);color:var(--txt);font-size:18px;cursor:pointer;
+  }
+  .pn-sub{color:var(--mut);font-size:14px;line-height:1.55;margin:0 0 18px}
+  .pn-pin{max-width:300px;margin:0 auto;text-align:center}
+  .pn-pin input{
+    width:100%;min-height:64px;border-radius:16px;border:1.5px solid var(--line2);background:var(--bg2);
+    color:var(--txt);font:inherit;font-size:28px;font-weight:800;letter-spacing:.5em;text-align:center;padding-left:.5em;
+  }
+  .pn-pin input:focus{outline:none;border-color:var(--cyan)}
+  .pn-pin .btn{width:100%;margin-top:14px;border:none;cursor:pointer;font-family:inherit}
+  .pn-row{
+    display:grid;grid-template-columns:1fr 108px 92px;gap:10px;align-items:center;
+    padding:12px 0;border-bottom:1px solid var(--line2);
+  }
+  .pn-row .pn-name{font-size:14.5px;font-weight:800;line-height:1.3}
+  .pn-row label{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);display:block}
+  .pn-row .pn-in{display:flex;align-items:center;gap:5px;margin-top:4px}
+  .pn-row .pn-in span{color:var(--mut);font-size:13px;font-weight:700}
+  .pn-row input{
+    width:100%;min-width:0;min-height:48px;border-radius:12px;border:1.5px solid var(--line2);
+    background:var(--bg2);color:var(--txt);font:inherit;font-size:16px;font-weight:700;padding:0 10px;
+  }
+  .pn-row input:focus{outline:none;border-color:var(--cyan)}
+  .pn-actions{display:grid;gap:10px;margin-top:20px}
+  .pn-actions .btn{width:100%;border:none;cursor:pointer;font-family:inherit}
+  .pn-restore{background:var(--bg2);border:1px solid var(--line2)!important;color:var(--txt)}
+  .pn-msg{display:none;text-align:center;color:#3ddc74;font-size:14px;font-weight:800;margin:14px 0 0}
+  .pn-msg.show{display:block}
+  @media(max-width:420px){
+    .pn-row{grid-template-columns:1fr 96px 82px;gap:8px}
+    .bk-card{padding:18px 14px}
+    .bk-steps button{font-size:10.5px}
+  }
+
   /* ---------- BOTTOM NAV ---------- */
   .bottom-nav{
     position:fixed;left:50%;transform:translateX(-50%);z-index:50;
@@ -344,7 +489,7 @@
       <span class="chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>Ter a sáb · até 20h</span>
     </div>
     <div class="hero-ctas">
-      <a class="btn btn-grad" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">
+      <a class="btn btn-grad" href="#agendar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
         Agendar horário
       </a>
@@ -357,9 +502,94 @@
 
   <div class="strip" aria-label="Resumo da barbearia">
     <div class="cell"><div class="big">5.0 ★</div><div class="lbl">144 avaliações de clientes</div></div>
-    <div class="cell"><div class="big">R$ 40</div><div class="lbl">Corte simples ou degradê</div></div>
-    <div class="cell"><div class="big">R$ 60</div><div class="lbl">Combo degradê + barba desenhada</div></div>
+    <div class="cell"><div class="big" id="strip-corte">R$ 40</div><div class="lbl">Corte simples ou degradê</div></div>
+    <div class="cell"><div class="big" id="strip-combo">R$ 60</div><div class="lbl">Combo degradê + barba desenhada</div></div>
   </div>
+
+  <!-- ============ AGENDAMENTO ============ -->
+  <section id="agendar" aria-labelledby="agendar-t">
+    <div class="sec-head">
+      <div>
+        <p class="kicker">Agendamento online</p>
+        <h2 class="sec" id="agendar-t">Agende seu horário</h2>
+        <p>Escolha o serviço, o barbeiro, o dia e o horário aqui mesmo. No final, a confirmação vai direto para o WhatsApp da barbearia.</p>
+      </div>
+    </div>
+    <div class="bk-card">
+      <ol class="bk-steps" id="bk-steps" aria-label="Etapas do agendamento">
+        <li><button type="button" data-goto="1"><span class="n">1</span>Serviço</button></li>
+        <li><button type="button" data-goto="2"><span class="n">2</span>Barbeiro</button></li>
+        <li><button type="button" data-goto="3"><span class="n">3</span>Dia</button></li>
+        <li><button type="button" data-goto="4"><span class="n">4</span>Horário</button></li>
+        <li><button type="button" data-goto="5"><span class="n">5</span>Confirmar</button></li>
+      </ol>
+
+      <div class="bk-panel" data-panel="1">
+        <h3>Escolha o serviço</h3>
+        <p class="hint">Combos, cortes, barba e acabamentos com preço e duração.</p>
+        <div id="bk-services"></div>
+      </div>
+
+      <div class="bk-panel" data-panel="2" hidden>
+        <h3>Escolha o barbeiro</h3>
+        <p class="hint">Quem vai cuidar do seu visual?</p>
+        <div class="bk-opts">
+          <button type="button" class="bk-opt" data-barber="Natã Rodrigues" aria-pressed="false">
+            <span class="grow"><span class="name">Natã Rodrigues</span><span class="meta">Barbeiro da casa, citado nas avaliações</span></span>
+            <span class="check" aria-hidden="true"></span>
+          </button>
+          <button type="button" class="bk-opt" data-barber="Sem preferência" aria-pressed="false">
+            <span class="grow"><span class="name">Sem preferência</span><span class="meta">Primeiro horário disponível</span></span>
+            <span class="check" aria-hidden="true"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bk-panel" data-panel="3" hidden>
+        <h3>Escolha o dia</h3>
+        <p class="hint">Atendemos de terça a sábado. Domingo e segunda a barbearia fecha.</p>
+        <div class="bk-days" id="bk-days"></div>
+      </div>
+
+      <div class="bk-panel" data-panel="4" hidden>
+        <h3>Escolha o horário</h3>
+        <p class="hint" id="bk-time-hint">Horários livres para o serviço escolhido.</p>
+        <div class="bk-times" id="bk-times"></div>
+        <p class="bk-empty" id="bk-time-empty" hidden>Não há mais horários livres neste dia para esse serviço. Volte e escolha outro dia.</p>
+      </div>
+
+      <div class="bk-panel" data-panel="5" hidden>
+        <h3>Seus dados</h3>
+        <p class="hint">Para a barbearia confirmar seu horário pelo WhatsApp.</p>
+        <div class="bk-field">
+          <label for="bk-name">Seu nome</label>
+          <input id="bk-name" type="text" autocomplete="name" placeholder="Ex.: Carlos Silva" />
+          <p class="bk-err" id="bk-name-err">Digite seu nome para continuar.</p>
+        </div>
+        <div class="bk-field">
+          <label for="bk-phone">Seu WhatsApp (com DDD)</label>
+          <input id="bk-phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="Ex.: (11) 98765-4321" />
+          <p class="bk-err" id="bk-phone-err">Digite um WhatsApp válido com DDD, ex.: (11) 98765-4321.</p>
+        </div>
+        <div class="bk-summary">
+          <h4>Resumo do agendamento</h4>
+          <dl id="bk-summary"></dl>
+        </div>
+        <a class="btn btn-grad bk-confirm" id="bk-confirm" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.3z"/></svg>
+          Confirmar agendamento
+        </a>
+        <p class="bk-pay-note">Ao confirmar, o WhatsApp abre com a mensagem pronta — é só enviar. Pagamento no local, cartão aceito.</p>
+      </div>
+
+      <div class="bk-nav">
+        <button type="button" id="bk-back" hidden>Voltar</button>
+        <span class="spacer" id="bk-spacer"></span>
+        <button type="button" id="bk-next" disabled>Continuar</button>
+      </div>
+    </div>
+    <p class="note">Prefere o Booksy? <a href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Abrir a página da NR Cort's Barber no Booksy</a>.</p>
+  </section>
 
   <!-- ============ COMBOS ============ -->
   <section id="combos" aria-labelledby="combos-t">
@@ -371,37 +601,37 @@
       </div>
     </div>
     <div class="combos">
-      <article class="combo hot">
+      <article class="combo hot" data-id="combo-degrade-desenhada">
         <span class="tag">Mais completo</span>
         <h3>Corte degradê + barba desenhada</h3>
         <p class="desc">O degradê na régua com a barba desenhada no acabamento. O trato completo da casa.</p>
         <div class="row">
           <div><div class="price">R$ 60</div><span class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>1h05 de atendimento</span></div>
-          <a class="btn btn-grad btn-sm" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a>
+          <a class="btn btn-grad btn-sm" data-book="combo-degrade-desenhada" href="#agendar">Agendar</a>
         </div>
       </article>
-      <article class="combo">
+      <article class="combo" data-id="combo-degrade-simples">
         <h3>Corte degradê + barba simples</h3>
         <p class="desc">Degradê caprichado e barba alinhada para a semana inteira.</p>
         <div class="row">
           <div><div class="price">R$ 55</div><span class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>1h de atendimento</span></div>
-          <a class="btn btn-grad btn-sm" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a>
+          <a class="btn btn-grad btn-sm" data-book="combo-degrade-simples" href="#agendar">Agendar</a>
         </div>
       </article>
-      <article class="combo">
+      <article class="combo" data-id="combo-simples-desenhada">
         <h3>Corte simples + barba desenhada</h3>
         <p class="desc">Corte clássico bem feito, com o desenho da barba no detalhe.</p>
         <div class="row">
           <div><div class="price">R$ 55</div><span class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>1h de atendimento</span></div>
-          <a class="btn btn-grad btn-sm" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a>
+          <a class="btn btn-grad btn-sm" data-book="combo-simples-desenhada" href="#agendar">Agendar</a>
         </div>
       </article>
-      <article class="combo">
+      <article class="combo" data-id="combo-simples-simples">
         <h3>Corte simples + barba simples</h3>
         <p class="desc">O essencial bem feito, direto ao ponto e no melhor preço.</p>
         <div class="row">
           <div><div class="price">R$ 50</div><span class="dur"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.2 2"/></svg>1h de atendimento</span></div>
-          <a class="btn btn-grad btn-sm" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a>
+          <a class="btn btn-grad btn-sm" data-book="combo-simples-simples" href="#agendar">Agendar</a>
         </div>
       </article>
     </div>
@@ -424,50 +654,50 @@
     </div>
     <div class="svc-list" id="svc-list">
       <!-- Cortes -->
-      <article class="svc" data-cat="corte">
+      <article class="svc" data-cat="corte" data-id="corte-degrade">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.8L20 19M8.6 16.2L20 5"/></svg></span>
         <div class="info"><h3>Corte degradê</h3><div class="meta">45 min · fade na régua</div></div>
-        <div class="right"><div class="p">R$ 40</div><a class="book" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a></div>
+        <div class="right"><div class="p">R$ 40</div><a class="book" data-book="corte-degrade" href="#agendar">Agendar</a></div>
       </article>
-      <article class="svc" data-cat="corte">
+      <article class="svc" data-cat="corte" data-id="corte-simples">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.8L20 19M8.6 16.2L20 5"/></svg></span>
         <div class="info"><h3>Corte simples</h3><div class="meta">40 min · clássico bem feito</div></div>
-        <div class="right"><div class="p">R$ 40</div><a class="book" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a></div>
+        <div class="right"><div class="p">R$ 40</div><a class="book" data-book="corte-simples" href="#agendar">Agendar</a></div>
       </article>
-      <article class="svc" data-cat="corte">
+      <article class="svc" data-cat="corte" data-id="luzes">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg></span>
         <div class="info"><h3>Luzes</h3><div class="meta">35 min · clareamento no estilo</div></div>
-        <div class="right"><div class="p">R$ 35</div><a class="book" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a></div>
+        <div class="right"><div class="p">R$ 35</div><a class="book" data-book="luzes" href="#agendar">Agendar</a></div>
       </article>
-      <article class="svc" data-cat="corte">
+      <article class="svc" data-cat="corte" data-id="alisamento">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20c6-1 13-8 15-15l1-1-1 5C17.5 15.5 11 20 5 20.5L4 20z"/><path d="M4 20c-1-6 3.5-13 9-16"/></svg></span>
         <div class="info"><h3>Alisamento</h3><div class="meta">10 min · fios alinhados</div></div>
-        <div class="right"><div class="p">R$ 15</div><a class="book" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a></div>
+        <div class="right"><div class="p">R$ 15</div><a class="book" data-book="alisamento" href="#agendar">Agendar</a></div>
       </article>
       <!-- Barba -->
-      <article class="svc" data-cat="barba">
+      <article class="svc" data-cat="barba" data-id="barba-desenhada">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v7a7 7 0 0 0 14 0v-7"/><path d="M5 3.5c2.2 2 4.5 3 7 3s4.8-1 7-3"/><path d="M9.5 13.5c.8.7 1.6 1 2.5 1s1.7-.3 2.5-1"/></svg></span>
         <div class="info"><h3>Barba desenhada</h3><div class="meta">30 min · contorno no detalhe</div></div>
-        <div class="right"><div class="p">R$ 20</div><a class="book" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a></div>
+        <div class="right"><div class="p">R$ 20</div><a class="book" data-book="barba-desenhada" href="#agendar">Agendar</a></div>
       </article>
-      <article class="svc" data-cat="barba">
+      <article class="svc" data-cat="barba" data-id="barba-simples">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5v7a7 7 0 0 0 14 0v-7"/><path d="M5 3.5c2.2 2 4.5 3 7 3s4.8-1 7-3"/><path d="M9.5 13.5c.8.7 1.6 1 2.5 1s1.7-.3 2.5-1"/></svg></span>
         <div class="info"><h3>Barba simples</h3><div class="meta">20 min · alinhamento rápido</div></div>
-        <div class="right"><div class="p">R$ 10</div><a class="book" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a></div>
+        <div class="right"><div class="p">R$ 10</div><a class="book" data-book="barba-simples" href="#agendar">Agendar</a></div>
       </article>
       <!-- Acabamentos -->
-      <article class="svc" data-cat="extra">
+      <article class="svc" data-cat="extra" data-id="pezinho">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 17c4-6 8-9 18-11-1 10-5 14-11 15l-7-4z"/><path d="M3 17l6 2"/></svg></span>
         <div class="info"><h3>Pezinho</h3><div class="meta">20 min · acabamento da nuca e laterais</div></div>
-        <div class="right"><div class="p">R$ 15</div><a class="book" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a></div>
+        <div class="right"><div class="p">R$ 15</div><a class="book" data-book="pezinho" href="#agendar">Agendar</a></div>
       </article>
-      <article class="svc" data-cat="extra">
+      <article class="svc" data-cat="extra" data-id="sobrancelha">
         <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M3 15c3-5 7-7 10-7s6 1.5 8 4c-2 2.5-5 4-8 4s-7-1-10-1z"/><circle cx="12" cy="12" r="2.4"/></svg></span>
         <div class="info"><h3>Sobrancelha</h3><div class="meta">5 min · desenho e limpeza</div></div>
-        <div class="right"><div class="p">R$ 10</div><a class="book" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">Agendar</a></div>
+        <div class="right"><div class="p">R$ 10</div><a class="book" data-book="sobrancelha" href="#agendar">Agendar</a></div>
       </article>
     </div>
-    <p class="note">Preços e durações da página oficial de agendamento. Confirme o horário disponível ao agendar — sexta e sábado costumam lotar primeiro.</p>
+    <p class="note">Preços e durações atuais da barbearia. Escolha o serviço e agende aqui no aplicativo — sexta e sábado costumam lotar primeiro.</p>
   </section>
 
   <!-- ============ SOBRE ============ -->
@@ -530,7 +760,7 @@
           </div>
         </div>
         <a class="link" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">
-          Ler as avaliações e agendar
+          Ler as avaliações no Booksy
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
         </a>
       </div>
@@ -575,9 +805,38 @@
 
   <footer>
     <b>NR Cort's Barber</b> · Av. Presidente Castelo Branco, 3061 — Mauá/SP<br>
-    Agendamento online pela página oficial. Preços e horários podem mudar — confirme ao agendar.
+    Agende pelo aplicativo e confirme pelo WhatsApp. Preços e horários podem mudar — confirme ao agendar.<br>
+    <button type="button" class="pn-open" id="pn-open">Área do barbeiro</button>
   </footer>
 </main>
+
+<!-- ============ PAINEL DO BARBEIRO ============ -->
+<div class="pn-overlay" id="pn-overlay" hidden>
+  <div class="pn-card" role="dialog" aria-modal="true" aria-labelledby="pn-title">
+    <div class="pn-head">
+      <h3 id="pn-title">Área do barbeiro</h3>
+      <button type="button" class="pn-close" id="pn-close" aria-label="Fechar painel">✕</button>
+    </div>
+    <div id="pn-pin-view">
+      <p class="pn-sub" style="text-align:center">Digite o PIN para editar preços e durações.</p>
+      <div class="pn-pin">
+        <label class="sr-only" for="pn-pin">PIN de acesso</label>
+        <input id="pn-pin" type="password" inputmode="numeric" autocomplete="off" maxlength="4" placeholder="••••" />
+        <p class="bk-err" id="pn-pin-err" style="text-align:center">PIN incorreto. Tente novamente.</p>
+        <button type="button" class="btn btn-grad" id="pn-enter">Entrar</button>
+      </div>
+    </div>
+    <div id="pn-edit-view" hidden>
+      <p class="pn-sub">Altere o preço e a duração de cada serviço e toque em <b style="color:var(--txt)">Salvar alterações</b>. A alteração vale neste aparelho; para publicar os novos valores para todos os clientes, é só pedir a atualização do aplicativo.</p>
+      <div id="pn-list"></div>
+      <div class="pn-actions">
+        <button type="button" class="btn btn-grad" id="pn-save">Salvar alterações</button>
+        <button type="button" class="btn pn-restore" id="pn-restore">Restaurar valores originais</button>
+      </div>
+      <p class="pn-msg" id="pn-msg" role="status"></p>
+    </div>
+  </div>
+</div>
 
 <!-- ============ MENU INFERIOR ============ -->
 <nav class="bottom-nav" aria-label="Navegação principal">
@@ -589,7 +848,7 @@
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.6 7.8L20 19M8.6 16.2L20 5"/></svg>
     Serviços
   </a>
-  <a class="book-main" href="https://booksy.com/pt-br/166104_nr-cort-s-barber_barbearias_1035818_maua" target="_blank" rel="noopener">
+  <a class="book-main" href="#agendar">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
     Agendar
   </a>
@@ -680,6 +939,469 @@
     },{rootMargin:"-35% 0px -55% 0px"});
     watched.forEach(function(s){ io.observe(s); });
   }
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var WA_NUMBER = "5511959987044";
+  var PANEL_PIN = "1234";
+  var LS_KEY = "nr-corts-valores-v1";
+
+  var SERVICES = [
+    {id:"combo-degrade-desenhada", group:"Combos", name:"Corte degradê + barba desenhada", price:60, dur:65},
+    {id:"combo-degrade-simples",   group:"Combos", name:"Corte degradê + barba simples",   price:55, dur:60},
+    {id:"combo-simples-desenhada", group:"Combos", name:"Corte simples + barba desenhada", price:55, dur:60},
+    {id:"combo-simples-simples",   group:"Combos", name:"Corte simples + barba simples",   price:50, dur:60},
+    {id:"corte-degrade", group:"Cortes", name:"Corte degradê", price:40, dur:45},
+    {id:"corte-simples", group:"Cortes", name:"Corte simples", price:40, dur:40},
+    {id:"luzes",         group:"Cortes", name:"Luzes",         price:35, dur:35},
+    {id:"alisamento",    group:"Cortes", name:"Alisamento",    price:15, dur:10},
+    {id:"barba-desenhada", group:"Barba", name:"Barba desenhada", price:20, dur:30},
+    {id:"barba-simples",   group:"Barba", name:"Barba simples",   price:10, dur:20},
+    {id:"pezinho",    group:"Acabamentos", name:"Pezinho",    price:15, dur:20},
+    {id:"sobrancelha",group:"Acabamentos", name:"Sobrancelha",price:10, dur:5}
+  ];
+  var GROUPS = ["Combos","Cortes","Barba","Acabamentos"];
+  var HOURS = {0:[],1:[],2:[[600,780],[840,1200]],3:[[600,780],[840,1200]],4:[[600,780],[840,1200]],5:[[600,780],[840,1200]],6:[[540,780],[840,1200]]};
+  var WD_FULL = ["domingo","segunda-feira","terça-feira","quarta-feira","quinta-feira","sexta-feira","sábado"];
+  var WD_SHORT = ["dom","seg","ter","qua","qui","sex","sáb"];
+  var MONTHS = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+  var MONTHS_SHORT = ["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"];
+
+  /* valores atuais (originais + ajustes salvos neste aparelho) */
+  var config = {};
+  SERVICES.forEach(function(s){ config[s.id] = {price:s.price, dur:s.dur}; });
+  try{
+    var saved = JSON.parse(localStorage.getItem(LS_KEY) || "null");
+    if(saved){
+      SERVICES.forEach(function(s){
+        var v = saved[s.id];
+        if(v && isFinite(v.price) && isFinite(v.dur) && v.price >= 0 && v.dur >= 5){
+          config[s.id] = {price:Number(v.price), dur:Number(v.dur)};
+        }
+      });
+    }
+  }catch(e){}
+  function svc(id){ for(var i=0;i<SERVICES.length;i++) if(SERVICES[i].id===id) return SERVICES[i]; return null; }
+  function priceOf(id){ return config[id].price; }
+  function durOf(id){ return config[id].dur; }
+  function fmtPrice(v){
+    return "R$ " + (Math.round(v*100)%100===0 ? String(Math.round(v)) : v.toFixed(2).replace(".",","));
+  }
+  function fmtDur(m){
+    if(m < 60) return m + " min";
+    var h = Math.floor(m/60), mm = m%60;
+    return mm ? h + "h" + (mm<10?"0":"") + mm : h + "h";
+  }
+  function fmtClock(m){
+    var h = Math.floor(m/60), mm = m%60;
+    return mm ? h + "h" + (mm<10?"0":"") + mm : h + "h";
+  }
+
+  /* ---------- aplica valores no catálogo da página ---------- */
+  function applyPrices(){
+    document.querySelectorAll("[data-id]").forEach(function(card){
+      var id = card.getAttribute("data-id");
+      if(!config[id]) return;
+      var p = card.querySelector(".price, .p");
+      if(p) p.textContent = fmtPrice(priceOf(id));
+      var dur = card.querySelector(".dur");
+      if(dur){
+        for(var i=dur.childNodes.length-1;i>=0;i--){
+          if(dur.childNodes[i].nodeType===3){ dur.childNodes[i].textContent = fmtDur(durOf(id)) + " de atendimento"; break; }
+        }
+      }
+      var meta = card.querySelector(".meta");
+      if(meta){
+        if(!meta.getAttribute("data-rest")){
+          var parts = meta.textContent.split("·");
+          meta.setAttribute("data-rest", parts.length>1 ? parts.slice(1).join("·").trim() : "");
+        }
+        var rest = meta.getAttribute("data-rest");
+        meta.textContent = fmtDur(durOf(id)) + (rest ? " · " + rest : "");
+      }
+    });
+    var sc = document.getElementById("strip-corte");
+    if(sc) sc.textContent = fmtPrice(priceOf("corte-degrade"));
+    var sb = document.getElementById("strip-combo");
+    if(sb) sb.textContent = fmtPrice(priceOf("combo-degrade-desenhada"));
+  }
+
+  /* ---------- estado do agendamento ---------- */
+  var state = {service:null, barber:null, date:null, time:null, step:1};
+  var $ = function(id){ return document.getElementById(id); };
+
+  function todaySP(){
+    try{
+      var parts = new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",year:"numeric",month:"numeric",day:"numeric",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
+      var map={}; parts.forEach(function(p){ map[p.type]=p.value; });
+      return {y:+map.year, m:+map.month, d:+map.day, min:(+map.hour%24)*60 + (+map.minute)};
+    }catch(e){
+      var n = new Date();
+      return {y:n.getFullYear(), m:n.getMonth()+1, d:n.getDate(), min:n.getHours()*60+n.getMinutes()};
+    }
+  }
+  function addDays(base, n){
+    var dt = new Date(Date.UTC(base.y, base.m-1, base.d + n, 12));
+    return {y:dt.getUTCFullYear(), m:dt.getUTCMonth()+1, d:dt.getUTCDate(), wd:dt.getUTCDay()};
+  }
+  function sameDay(a,b){ return a && b && a.y===b.y && a.m===b.m && a.d===b.d; }
+  function fmtDateLong(dt){
+    return WD_FULL[dt.wd] + ", " + dt.d + " de " + MONTHS[dt.m-1] + " de " + dt.y;
+  }
+  function slotsFor(dt){
+    if(!dt || !state.service) return [];
+    var dur = durOf(state.service), shifts = HOURS[dt.wd] || [], out = [];
+    var t = todaySP(), isToday = sameDay(dt, t);
+    shifts.forEach(function(sh){
+      for(var s = sh[0]; s + dur <= sh[1]; s += 30){
+        if(isToday && s <= t.min) continue;
+        out.push(s);
+      }
+    });
+    return out;
+  }
+
+  /* ---------- passo 1: serviços ---------- */
+  function renderServices(){
+    var box = $("bk-services"); box.innerHTML = "";
+    GROUPS.forEach(function(g){
+      var h = document.createElement("p"); h.className = "bk-group"; h.textContent = g; box.appendChild(h);
+      var wrap = document.createElement("div"); wrap.className = "bk-opts";
+      SERVICES.filter(function(s){ return s.group===g; }).forEach(function(s){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "bk-opt"; b.setAttribute("data-service", s.id);
+        b.setAttribute("aria-pressed", state.service===s.id ? "true" : "false");
+        b.innerHTML = '<span class="grow"><span class="name"></span><span class="meta"></span></span>' +
+                      '<span class="val"></span><span class="check" aria-hidden="true"></span>';
+        b.querySelector(".name").textContent = s.name;
+        b.querySelector(".meta").textContent = fmtDur(durOf(s.id)) + " de atendimento";
+        b.querySelector(".val").textContent = fmtPrice(priceOf(s.id));
+        b.addEventListener("click", function(){ selectService(s.id, true); });
+        wrap.appendChild(b);
+      });
+      box.appendChild(wrap);
+    });
+  }
+  function selectService(id, advance){
+    if(state.service !== id){ state.service = id; state.time = null; }
+    document.querySelectorAll("[data-service]").forEach(function(b){
+      b.setAttribute("aria-pressed", b.getAttribute("data-service")===id ? "true" : "false");
+    });
+    updateSummary();
+    if(advance) showStep(2);
+  }
+
+  /* ---------- passo 2: barbeiro ---------- */
+  document.querySelectorAll("[data-barber]").forEach(function(b){
+    b.addEventListener("click", function(){
+      state.barber = b.getAttribute("data-barber");
+      document.querySelectorAll("[data-barber]").forEach(function(x){
+        x.setAttribute("aria-pressed", x===b ? "true" : "false");
+      });
+      updateSummary();
+      showStep(3);
+    });
+  });
+
+  /* ---------- passo 3: dia ---------- */
+  function renderDays(){
+    var box = $("bk-days"); box.innerHTML = "";
+    var t = todaySP();
+    for(var i=0;i<14;i++){
+      var dt = addDays(t, i);
+      var closed = !(HOURS[dt.wd] && HOURS[dt.wd].length);
+      var noSlots = !closed && state.service && slotsFor(dt).length===0;
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "bk-day";
+      b.setAttribute("aria-pressed", sameDay(state.date, dt) ? "true" : "false");
+      b.setAttribute("aria-label", fmtDateLong(dt) + (closed ? " — fechado" : noSlots ? " — sem horários" : ""));
+      b.innerHTML = '<span class="wd"></span><span class="dm"></span><span class="mo"></span>' +
+        (closed ? '<span class="closed-lbl">Fechado</span>' : noSlots ? '<span class="closed-lbl">Lotado</span>' : '');
+      b.querySelector(".wd").textContent = i===0 ? "Hoje" : WD_SHORT[dt.wd];
+      b.querySelector(".dm").textContent = dt.d;
+      b.querySelector(".mo").textContent = MONTHS_SHORT[dt.m-1];
+      if(closed || noSlots){ b.disabled = true; }
+      else{
+        (function(day){
+          b.addEventListener("click", function(){
+            if(!sameDay(state.date, day)){ state.date = day; state.time = null; }
+            renderDays(); updateSummary(); showStep(4);
+          });
+        })(dt);
+      }
+      box.appendChild(b);
+    }
+  }
+
+  /* ---------- passo 4: horário ---------- */
+  function renderTimes(){
+    var box = $("bk-times"); box.innerHTML = "";
+    var hint = $("bk-time-hint"), empty = $("bk-time-empty");
+    if(state.date && state.service){
+      hint.textContent = fmtDateLong(state.date) + " · " + svc(state.service).name +
+        " (" + fmtDur(durOf(state.service)) + "). Pausa para almoço das 13h às 14h.";
+    }
+    var slots = slotsFor(state.date);
+    empty.hidden = slots.length > 0;
+    slots.forEach(function(s){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "bk-time"; b.textContent = fmtClock(s);
+      b.setAttribute("aria-pressed", state.time===s ? "true" : "false");
+      b.addEventListener("click", function(){
+        state.time = s;
+        box.querySelectorAll(".bk-time").forEach(function(x){
+          x.setAttribute("aria-pressed", x===b ? "true" : "false");
+        });
+        updateSummary(); showStep(5);
+      });
+      box.appendChild(b);
+    });
+  }
+
+  /* ---------- passo 5: dados + resumo + WhatsApp ---------- */
+  function updateSummary(){
+    var dl = $("bk-summary"); if(!dl) return;
+    var rows = [
+      ["Serviço", state.service ? svc(state.service).name : "—"],
+      ["Barbeiro", state.barber || "—"],
+      ["Dia", state.date ? fmtDateLong(state.date) : "—"],
+      ["Horário", state.time!==null && state.service
+        ? fmtClock(state.time) + " às " + fmtClock(state.time + durOf(state.service)) +
+          " (" + fmtDur(durOf(state.service)) + ")" : "—"]
+    ];
+    dl.innerHTML = "";
+    rows.forEach(function(r){
+      var div = document.createElement("div"); div.className = "line";
+      var dt = document.createElement("dt"); dt.textContent = r[0];
+      var dd = document.createElement("dd"); dd.textContent = r[1];
+      div.appendChild(dt); div.appendChild(dd); dl.appendChild(div);
+    });
+    var total = document.createElement("div"); total.className = "line total";
+    var tdt = document.createElement("dt"); tdt.textContent = "Total no local";
+    var tdd = document.createElement("dd");
+    tdd.textContent = state.service ? fmtPrice(priceOf(state.service)) : "—";
+    total.appendChild(tdt); total.appendChild(tdd); dl.appendChild(total);
+  }
+  function validName(){
+    var v = $("bk-name").value.trim();
+    return v.length >= 3 && /[A-Za-zÀ-ÿ]/.test(v);
+  }
+  function phoneDigits(){
+    var d = $("bk-phone").value.replace(/\D/g, "");
+    if((d.length===12 || d.length===13) && d.indexOf("55")===0) d = d.slice(2);
+    return d;
+  }
+  function validPhone(){
+    var d = phoneDigits();
+    if(d.length===11) return /^[1-9][0-9]9[0-9]{8}$/.test(d);
+    if(d.length===10) return /^[1-9][0-9][0-9]{8}$/.test(d);
+    return false;
+  }
+  function fmtPhoneInput(){
+    var d = $("bk-phone").value.replace(/\D/g, "").slice(0,11), out = d;
+    if(d.length > 6) out = "(" + d.slice(0,2) + ") " + d.slice(2, d.length-4) + "-" + d.slice(d.length-4);
+    else if(d.length > 2) out = "(" + d.slice(0,2) + ") " + d.slice(2);
+    else if(d.length > 0) out = "(" + d;
+    $("bk-phone").value = out;
+  }
+  $("bk-phone").addEventListener("input", function(){
+    fmtPhoneInput();
+    $("bk-phone").classList.remove("invalid"); $("bk-phone-err").classList.remove("show");
+  });
+  $("bk-name").addEventListener("input", function(){
+    $("bk-name").classList.remove("invalid"); $("bk-name-err").classList.remove("show");
+  });
+  $("bk-confirm").addEventListener("click", function(ev){
+    if(!state.service){ ev.preventDefault(); showStep(1); return; }
+    if(!state.barber){ ev.preventDefault(); showStep(2); return; }
+    if(!state.date){ ev.preventDefault(); showStep(3); return; }
+    if(state.time===null){ ev.preventDefault(); showStep(4); return; }
+    var ok = true;
+    if(!validName()){
+      ok = false; $("bk-name").classList.add("invalid"); $("bk-name-err").classList.add("show");
+    }
+    if(!validPhone()){
+      ok = false; $("bk-phone").classList.add("invalid"); $("bk-phone-err").classList.add("show");
+    }
+    if(!ok){
+      ev.preventDefault();
+      ($("bk-name").classList.contains("invalid") ? $("bk-name") : $("bk-phone")).focus();
+      return;
+    }
+    var s = svc(state.service);
+    var msg = "Olá, NR Cort's Barber! Quero agendar um horário pelo aplicativo.\n\n" +
+      "Serviço: " + s.name + "\n" +
+      "Valor: " + fmtPrice(priceOf(s.id)) + "\n" +
+      "Barbeiro: " + state.barber + "\n" +
+      "Dia: " + fmtDateLong(state.date) + "\n" +
+      "Horário: " + fmtClock(state.time) + " às " + fmtClock(state.time + durOf(s.id)) +
+        " (" + fmtDur(durOf(s.id)) + ")\n\n" +
+      "Nome: " + $("bk-name").value.trim() + "\n" +
+      "Meu WhatsApp: " + $("bk-phone").value.trim();
+    this.href = "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg);
+  });
+
+  /* ---------- navegação entre passos ---------- */
+  function stepValid(n){
+    if(n===1) return !!state.service;
+    if(n===2) return !!state.barber;
+    if(n===3) return !!state.date;
+    if(n===4) return state.time!==null;
+    return true;
+  }
+  function showStep(n){
+    state.step = n;
+    document.querySelectorAll(".bk-panel").forEach(function(p){
+      p.hidden = +p.getAttribute("data-panel") !== n;
+    });
+    document.querySelectorAll("#bk-steps button").forEach(function(b){
+      var g = +b.getAttribute("data-goto");
+      b.classList.toggle("current", g===n);
+      b.classList.toggle("done", g<n && stepValid(g));
+    });
+    $("bk-back").hidden = n===1;
+    $("bk-spacer").hidden = n!==1;
+    var next = $("bk-next");
+    next.hidden = n===5;
+    next.disabled = !stepValid(n);
+    if(n===3) renderDays();
+    if(n===4) renderTimes();
+    if(n===5) updateSummary();
+    var sec = $("agendar"), r = sec.getBoundingClientRect();
+    if(r.top < -40 || r.top > window.innerHeight * 0.6){
+      sec.scrollIntoView({behavior:"smooth", block:"start"});
+    }
+  }
+  document.querySelectorAll("#bk-steps button").forEach(function(b){
+    b.addEventListener("click", function(){
+      var g = +b.getAttribute("data-goto");
+      for(var i=1;i<g;i++) if(!stepValid(i)){ showStep(i); return; }
+      showStep(g);
+    });
+  });
+  $("bk-back").addEventListener("click", function(){ if(state.step>1) showStep(state.step-1); });
+  $("bk-next").addEventListener("click", function(){
+    if(stepValid(state.step) && state.step<5) showStep(state.step+1);
+  });
+
+  /* botões Agendar dos cards: já entram com o serviço escolhido */
+  document.querySelectorAll("[data-book]").forEach(function(a){
+    a.addEventListener("click", function(){
+      selectService(a.getAttribute("data-book"), false);
+      showStep(state.barber ? 3 : 2);
+    });
+  });
+
+  /* ---------- painel do barbeiro ---------- */
+  var overlay = $("pn-overlay"), unlocked = false;
+  function openPanel(){
+    overlay.hidden = false;
+    document.body.style.overflow = "hidden";
+    $("pn-pin-view").hidden = unlocked;
+    $("pn-edit-view").hidden = !unlocked;
+    if(unlocked) renderPanel();
+    else setTimeout(function(){ $("pn-pin").focus(); }, 60);
+  }
+  function closePanel(){
+    overlay.hidden = true;
+    document.body.style.overflow = "";
+  }
+  $("pn-open").addEventListener("click", openPanel);
+  $("pn-close").addEventListener("click", closePanel);
+  overlay.addEventListener("click", function(ev){ if(ev.target===overlay) closePanel(); });
+  document.addEventListener("keydown", function(ev){
+    if(ev.key==="Escape" && !overlay.hidden) closePanel();
+  });
+  function tryPin(){
+    if($("pn-pin").value.trim() === PANEL_PIN){
+      unlocked = true;
+      $("pn-pin").value = "";
+      $("pn-pin-err").classList.remove("show");
+      $("pn-pin-view").hidden = true;
+      $("pn-edit-view").hidden = false;
+      renderPanel();
+    }else{
+      $("pn-pin-err").classList.add("show");
+      $("pn-pin").select();
+    }
+  }
+  $("pn-enter").addEventListener("click", tryPin);
+  $("pn-pin").addEventListener("keydown", function(ev){ if(ev.key==="Enter") tryPin(); });
+
+  function renderPanel(){
+    var box = $("pn-list"); box.innerHTML = "";
+    GROUPS.forEach(function(g){
+      var h = document.createElement("p"); h.className = "bk-group"; h.textContent = g; box.appendChild(h);
+      SERVICES.filter(function(s){ return s.group===g; }).forEach(function(s){
+        var row = document.createElement("div"); row.className = "pn-row";
+        row.innerHTML =
+          '<span class="pn-name"></span>' +
+          '<label>Preço<span class="pn-in"><span>R$</span>' +
+            '<input type="text" inputmode="decimal" data-pn-price="' + s.id + '" aria-label="Preço de ' + s.name + '"></span></label>' +
+          '<label>Duração<span class="pn-in">' +
+            '<input type="number" inputmode="numeric" min="5" max="240" step="5" data-pn-dur="' + s.id + '" aria-label="Duração em minutos de ' + s.name + '">' +
+            '<span>min</span></span></label>';
+        row.querySelector(".pn-name").textContent = s.name;
+        row.querySelector("[data-pn-price]").value =
+          (Math.round(priceOf(s.id)*100)%100===0) ? String(Math.round(priceOf(s.id)))
+                                                  : priceOf(s.id).toFixed(2).replace(".",",");
+        row.querySelector("[data-pn-dur]").value = durOf(s.id);
+        box.appendChild(row);
+      });
+    });
+  }
+  function panelMsg(text, ok){
+    var m = $("pn-msg");
+    m.textContent = text;
+    m.style.color = ok ? "#3ddc74" : "#ff7a9c";
+    m.classList.add("show");
+  }
+  function refreshAfterConfigChange(){
+    applyPrices(); renderServices(); updateSummary();
+    if(state.step===3) renderDays();
+    if(state.step===4) renderTimes();
+  }
+  $("pn-save").addEventListener("click", function(){
+    var next = {}, valid = true;
+    SERVICES.forEach(function(s){
+      var pEl = document.querySelector('[data-pn-price="' + s.id + '"]');
+      var dEl = document.querySelector('[data-pn-dur="' + s.id + '"]');
+      var price = parseFloat(String(pEl.value).replace(/\./g,"").replace(",","."));
+      var dur = parseInt(dEl.value, 10);
+      var okP = isFinite(price) && price >= 0 && price <= 10000;
+      var okD = isFinite(dur) && dur >= 5 && dur <= 240;
+      pEl.style.borderColor = okP ? "" : "var(--red)";
+      dEl.style.borderColor = okD ? "" : "var(--red)";
+      if(!okP || !okD) valid = false;
+      next[s.id] = {price:price, dur:dur};
+    });
+    if(!valid){
+      panelMsg("Confira os campos destacados: preço válido e duração entre 5 e 240 minutos.", false);
+      return;
+    }
+    config = next;
+    state.time = null;
+    try{ localStorage.setItem(LS_KEY, JSON.stringify(config)); }catch(e){}
+    refreshAfterConfigChange();
+    panelMsg("Valores salvos neste aparelho. O catálogo e o agendamento já usam os novos valores.", true);
+  });
+  $("pn-restore").addEventListener("click", function(){
+    SERVICES.forEach(function(s){ config[s.id] = {price:s.price, dur:s.dur}; });
+    state.time = null;
+    try{ localStorage.removeItem(LS_KEY); }catch(e){}
+    renderPanel();
+    refreshAfterConfigChange();
+    panelMsg("Valores originais restaurados neste aparelho.", true);
+  });
+
+  /* ---------- início ---------- */
+  applyPrices();
+  renderServices();
+  renderDays();
+  updateSummary();
+  showStep(1);
 })();
 </script>
 </body>
